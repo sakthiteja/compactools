@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101828" />
+    <meta name="description" content="COMPAC Tools — free, fast and private online tools. Files are processed locally in your browser." />
+    <title>COMPAC Tools — Everyday tools, made simple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="COMPAC Tools home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12L16 29 4 22V10L16 3Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m10 12 6-3 6 3v8l-6 3-6-3v-8Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9v14M10 12l12 8M22 12l-12 8" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg></span>
+          <span>COMPAC <b>Tools</b></span>
+        </a>
+        <nav class="top-nav">
+          <a href="#tools">All tools</a><a href="#categories">Categories</a><a href="#about">About</a>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
+          <a class="submit-link" href="mailto:tools@compac.example?subject=COMPAC%20Tools%20suggestion">Suggest a tool <span>↗</span></a>
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> SIMPLE TOOLS. ZERO FUSS.</div>
+            <h1>Everything you need.<br><span>Right in your browser.</span></h1>
+            <p class="hero-sub">A growing collection of free tools for files, text, images, calculations and everyday work. Fast, simple and private.</p>
+            <div class="search-wrap">
+              <span class="search-icon">⌕</span>
+              <input id="searchInput" type="search" placeholder="Search for a tool... (e.g. PDF, EMI, JSON)" autocomplete="off" />
+              <kbd>⌘ K</kbd>
+            </div>
+            <div class="hero-meta"><span>✓ No sign-up</span><span>✓ Free to use</span><span>✓ Files stay on your device</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="floating-card card-main"><div class="mini-top"><i></i><i></i><i></i><span>COMPAC workspace</span></div><div class="mini-grid"><div class="mini-tile blue">PDF</div><div class="mini-tile violet">IMG</div><div class="mini-tile mint">TXT</div><div class="mini-tile amber">CSV</div></div><div class="mini-line"></div><div class="mini-line short"></div></div>
+            <div class="float-chip chip-a">✦ 100% browser based</div><div class="float-chip chip-b">⚡ Quick & easy</div>
+          </div>
+        </section>
+
+        <section class="trust-strip">
+          <div><span class="trust-icon">◈</span><b>Privacy first</b><small>Your files stay on your device</small></div>
+          <div><span class="trust-icon">ϟ</span><b>Instant results</b><small>No waiting for uploads</small></div>
+          <div><span class="trust-icon">◎</span><b>Works everywhere</b><small>Desktop, tablet and mobile</small></div>
+        </section>
+
+        <section class="section" id="tools">
+          <div class="section-heading">
+            <div><div class="eyebrow dark-eyebrow">YOUR TOOLBOX</div><h2>Explore all tools</h2><p>Pick a tool and get things done.</p></div>
+            <div class="view-actions"><span id="toolCount" class="count-label">12 tools</span><button class="filter-btn active" data-filter="all">All tools</button><button class="filter-btn" data-filter="popular">Popular</button><button class="filter-btn" data-filter="favorites">Favorites <span>♥</span></button></div>
+          </div>
+          <div class="category-chips" id="categoryChips"></div>
+          <div class="tool-grid" id="toolGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No tools found</h3><p>Try another search or category.</p><button class="text-btn" id="clearSearch">Clear filters</button></div>
+        </section>
+
+        <section class="feature-band" id="about">
+          <div class="feature-icon">⌘</div><div><div class="eyebrow">BUILT FOR EVERYDAY WORK</div><h2>Useful tools. Without the hassle.</h2><p>COMPAC Tools is designed to make routine tasks easier. Your files are processed locally in your browser wherever possible — they are not sent to our servers.</p></div><div class="feature-stat"><strong>100%</strong><span>Local processing<br>for supported tools</span></div>
+        </section>
+
+        <section class="section category-section" id="categories">
+          <div class="section-heading"><div><div class="eyebrow dark-eyebrow">FIND YOUR FLOW</div><h2>Browse by category</h2><p>More tools will be added over time.</p></div></div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </section>
+      </main>
+
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>COMPAC <b>Tools</b></span></a><span>© <span id="year"></span> COMPAC Tools. Made for getting things done.</span><span class="footer-note">Your files. Your device. Your privacy.</span></footer>
+    </div>
+
+    <div class="modal-backdrop hidden" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-header"><div><div class="eyebrow dark-eyebrow" id="modalCategory">TOOL</div><h2 id="modalTitle">Tool title</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div id="toolWorkspace" class="tool-workspace"></div>
+        <div class="privacy-note"><span>◈</span> Processing happens locally in your browser. Your input is not uploaded.</div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
