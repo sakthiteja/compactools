@@ -22,12 +22,13 @@ const toolGrid=$("#toolGrid"), categoryChips=$("#categoryChips"), categoryGrid=$
 $("#year").textContent=new Date().getFullYear();
 
 function renderCategories(){
-  categoryChips.innerHTML=categories.map(c=>`<button class="category-chip ${activeCategory===c?"active":""}" data-category="${c}">${c==="All"?"✦":icons[c]||""} ${c}</button>`).join("");
-  categoryGrid.innerHTML=categories.filter(c=>c!=="All").map(c=>`<button class="category-tile" data-category="${c}"><span class="tool-icon ${toneFor(c)}">${icons[c]||"✦"}</span><b>${c}</b><small>${tools.filter(t=>t.category===c).length} tools available</small></button>`).join("");
+  categoryChips.innerHTML=categories.filter(c=>c==="All"||tools.some(t=>t.category===c)).map(c=>`<button class="category-chip ${activeCategory===c?"active":""}" data-category="${c}">${c==="All"?"✦":icons[c]||""} ${c}</button>`).join("");
+  categoryGrid.innerHTML=categories.filter(c=>c!=="All"&&tools.some(t=>t.category===c)).map(c=>`<button class="category-tile" data-category="${c}"><span class="tool-icon ${toneFor(c)}">${icons[c]||"✦"}</span><b>${c}</b><small>${tools.filter(t=>t.category===c).length} tools available</small></button>`).join("");
 }
 function toneFor(c){return ({Text:"blue-bg",PDF:"orange-bg",Images:"pink-bg",Data:"green-bg",Developer:"purple-bg",Business:"teal-bg",Calculators:"orange-bg"})[c]||"blue-bg"}
 function renderTools(){
   let list=tools.filter(t=>(activeCategory==="All"||t.category===activeCategory)&&(!searchTerm||(t.name+" "+t.desc+" "+t.category).toLowerCase().includes(searchTerm)));
+  if(activeFilter==="recent")list=list.filter(t=>recent.includes(t.id)).sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));
   if(activeFilter==="popular")list=list.filter(t=>t.popular);
   if(activeFilter==="favorites")list=list.filter(t=>favorites.has(t.id));
   $("#toolCount").textContent=`${list.length} ${list.length===1?"tool":"tools"}`;

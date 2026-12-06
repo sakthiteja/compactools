@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101828" />
+    <meta name="theme-color" content="#103F46" />
     <meta name="description" content="COMPAC Tools — free, fast and private online tools. Files are processed locally in your browser." />
     <title>COMPAC Tools — Everyday tools, made simple</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,41 +23,20 @@
         </nav>
         <div class="top-actions">
           <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
-          <a class="submit-link" href="mailto:tools@compac.example?subject=COMPAC%20Tools%20suggestion">Suggest a tool <span>↗</span></a>
+          <span class="submit-link">Private by design</span>
           <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
         </div>
       </header>
 
       <main>
         <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="pulse"></span> SIMPLE TOOLS. ZERO FUSS.</div>
-            <h1>Everything you need.<br><span>Right in your browser.</span></h1>
-            <p class="hero-sub">A growing collection of free tools for files, text, images, calculations and everyday work. Fast, simple and private.</p>
-            <div class="search-wrap">
-              <span class="search-icon">⌕</span>
-              <input id="searchInput" type="search" placeholder="Search for a tool... (e.g. PDF, EMI, JSON)" autocomplete="off" />
-              <kbd>⌘ K</kbd>
-            </div>
-            <div class="hero-meta"><span>✓ No sign-up</span><span>✓ Free to use</span><span>✓ Files stay on your device</span></div>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orb orb-one"></div><div class="orb orb-two"></div>
-            <div class="floating-card card-main"><div class="mini-top"><i></i><i></i><i></i><span>COMPAC workspace</span></div><div class="mini-grid"><div class="mini-tile blue">PDF</div><div class="mini-tile violet">IMG</div><div class="mini-tile mint">TXT</div><div class="mini-tile amber">CSV</div></div><div class="mini-line"></div><div class="mini-line short"></div></div>
-            <div class="float-chip chip-a">✦ 100% browser based</div><div class="float-chip chip-b">⚡ Quick & easy</div>
-          </div>
+          <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR EVERYDAY WORKSPACE</div><h1>Find the right tool. <span>Get it done.</span></h1><p class="hero-sub">Free, fast utilities for everyday work. Your files stay on your device.</p></div>
+          <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" aria-label="Search tools" placeholder="Search tools… GST, image, JSON" autocomplete="off" /><kbd>Ctrl K</kbd></div>
         </section>
-
-        <section class="trust-strip">
-          <div><span class="trust-icon">◈</span><b>Privacy first</b><small>Your files stay on your device</small></div>
-          <div><span class="trust-icon">ϟ</span><b>Instant results</b><small>No waiting for uploads</small></div>
-          <div><span class="trust-icon">◎</span><b>Works everywhere</b><small>Desktop, tablet and mobile</small></div>
-        </section>
-
         <section class="section" id="tools">
           <div class="section-heading">
-            <div><div class="eyebrow dark-eyebrow">YOUR TOOLBOX</div><h2>Explore all tools</h2><p>Pick a tool and get things done.</p></div>
-            <div class="view-actions"><span id="toolCount" class="count-label">12 tools</span><button class="filter-btn active" data-filter="all">All tools</button><button class="filter-btn" data-filter="popular">Popular</button><button class="filter-btn" data-filter="favorites">Favorites <span>♥</span></button></div>
+            <div><h2>All utilities</h2></div>
+            <div class="view-actions"><span id="toolCount" class="count-label">12 tools</span><button class="filter-btn active" data-filter="all">All tools</button><button class="filter-btn" data-filter="popular">Popular</button><button class="filter-btn" data-filter="recent">Recent</button><button class="filter-btn" data-filter="favorites">Favorites <span>♥</span></button></div>
           </div>
           <div class="category-chips" id="categoryChips"></div>
           <div class="tool-grid" id="toolGrid"></div>
