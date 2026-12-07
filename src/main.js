@@ -1,3 +1,4 @@
+import {mountVisual,closeVisual} from "./visual.js";
 import {pdfTools,pdfMarkup,runPdf} from "./pdf.js";
 import {extra} from "./extra.js";
 const tools = [
@@ -50,9 +51,9 @@ function openTool(id){
   const t=tools.find(x=>x.id===id);if(!t)return;currentTool=t;
   recent=[id,...recent.filter(x=>x!==id)].slice(0,8);localStorage.setItem("ct-recent",JSON.stringify(recent));
   $("#modalCategory").textContent=t.category.toUpperCase();$("#modalTitle").textContent=t.name;$("#modalDescription").textContent=t.desc;
-  $("#toolWorkspace").innerHTML=toolMarkup(id);$("#toolModal").classList.remove("hidden");document.body.style.overflow="hidden";
+  closeVisual();$("#toolWorkspace").pdfVisualFiles=null;$("#toolWorkspace").pdfVisualItems=null;$("#toolWorkspace").innerHTML=toolMarkup(id);if(id.startsWith("pdf-"))mountVisual(id,$("#toolWorkspace"));$("#toolModal").classList.remove("hidden");document.body.style.overflow="hidden";
 }
-function closeTool(){$("#toolModal").classList.add("hidden");document.body.style.overflow=""}
+function closeTool(){closeVisual();$("#toolModal").classList.add("hidden");document.body.style.overflow=""}
 function toolMarkup(id){
  if(id.startsWith("pdf-"))return pdfMarkup(id);
  const x=extra.find(t=>t.id===id); if(x)return x.fields.map(([l,t],i)=>t==="area"?area(l,"extra"+i):field(l,"extra"+i,"",t)).join("")+buttons('<button class="primary-btn" id="runExtra">Run tool</button>')+'<div id="extraResult"></div>';
