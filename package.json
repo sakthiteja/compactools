@@ -1,7 +1,7 @@
 {
   "name": "compac-tools",
   "private": true,
-  "version": "1.0.0",
+  "version": "6.0.0-pdf-preview",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -10,5 +10,10 @@
   },
   "devDependencies": {
     "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "fflate": "0.8.2"
   }
 }

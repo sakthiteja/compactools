@@ -1,3 +1,5 @@
+import {pdfTools,pdfMarkup,runPdf} from "./pdf.js";
+import {extra} from "./extra.js";
 const tools = [
   {id:"word-counter",name:"Word Counter",desc:"Count words, characters, sentences and paragraphs.",category:"Text",icon:"Aa",tone:"blue-bg",popular:true},
   {id:"case-converter",name:"Case Converter",desc:"Convert text to upper, lower, title or sentence case.",category:"Text",icon:"Aa",tone:"purple-bg",popular:true},
@@ -12,7 +14,9 @@ const tools = [
   {id:"color-converter",name:"Color Converter",desc:"Convert HEX, RGB and HSL color values.",category:"Developer",icon:"◉",tone:"pink-bg",popular:false},
   {id:"text-diff",name:"Text Cleaner",desc:"Remove extra spaces and clean copied text.",category:"Text",icon:"≋",tone:"teal-bg",popular:false}
 ];
-const categories = ["All","Text","PDF","Images","Data","Developer","Business","Calculators"];
+tools.push(...extra);
+tools.unshift(...pdfTools);
+const categories = ["All","PDF","Text","Images","Data","Developer","Business","Calculators"];
 const icons = {Text:"Aa",PDF:"▤",Images:"▧",Data:"▦",Developer:"{}",Business:"₹",Calculators:"∑"};
 let activeCategory="All", activeFilter="all", searchTerm="", currentTool=null;
 let favorites = new Set(JSON.parse(localStorage.getItem("ct-favorites")||"[]"));
@@ -50,6 +54,8 @@ function openTool(id){
 }
 function closeTool(){$("#toolModal").classList.add("hidden");document.body.style.overflow=""}
 function toolMarkup(id){
+ if(id.startsWith("pdf-"))return pdfMarkup(id);
+ const x=extra.find(t=>t.id===id); if(x)return x.fields.map(([l,t],i)=>t==="area"?area(l,"extra"+i):field(l,"extra"+i,"",t)).join("")+buttons('<button class="primary-btn" id="runExtra">Run tool</button>')+'<div id="extraResult"></div>';
  switch(id){
  case "word-counter":return `${area("Your text","textInput")}<div class="stats-row" id="wordStats"></div>`;
  case "case-converter":return `${area("Enter text","textInput")}<div class="action-row"><button class="primary-btn" data-case="upper">UPPERCASE</button><button class="secondary-btn" data-case="lower">lowercase</button><button class="secondary-btn" data-case="title">Title Case</button><button class="secondary-btn" data-case="sentence">Sentence case</button></div><div id="caseResult"></div>`;
@@ -155,3 +161,6 @@ $("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("
 if(localStorage.getItem("ct-theme")==="dark")document.body.classList.add("dark");
 $("#mobileMenu").addEventListener("click",()=>$(".top-nav").classList.toggle("open"));
 refresh();
+$("#toolWorkspace").addEventListener("click",async e=>{if(e.target.id!=="runExtra")return;const t=extra.find(x=>x.id===currentTool?.id);if(!t)return;try{const out=await t.run(t.fields.map((_,i)=>$("#extra"+i).value));if(currentTool?.id===t.id&&$("#extraResult"))showResult("#extraResult",String(out));}catch(err){toast(err.message)}});
+
+$("#toolWorkspace").addEventListener("click",e=>{if(e.target.id==="runPdf")runPdf(currentTool.id,$("#toolWorkspace"),downloadBlob)});

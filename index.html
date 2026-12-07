@@ -10,13 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css" />
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      }
-    </script>
   </head>
   <body>
     <div id="app">
@@ -38,12 +31,12 @@
       <main>
         <section class="hero">
           <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR EVERYDAY WORKSPACE</div><h1>Find the right tool. <span>Get it done.</span></h1><p class="hero-sub">Free, fast utilities for everyday work. Your files stay on your device.</p></div>
-          <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" aria-label="Search tools" placeholder="Search tools… GST, image, JSON, PDF" autocomplete="off" /><kbd>Ctrl K</kbd></div>
+          <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" aria-label="Search tools" placeholder="Search tools… GST, image, JSON" autocomplete="off" /><kbd>Ctrl K</kbd></div>
         </section>
         <section class="section" id="tools">
           <div class="section-heading">
             <div><h2>All utilities</h2></div>
-            <div class="view-actions"><span id="toolCount" class="count-label">12 tools</span><button class="filter-btn active" data-filter="all">All tools</button><button class="filter-btn" data-filter="popular">Popular</button><button class="filter-btn" data-filter="recent">Recent</button><button class="filter-btn" data-filter="favorites">Favorites <span>♥</span></button></div>
+            <div class="view-actions"><span id="toolCount" class="count-label">124 tools</span><button class="filter-btn active" data-filter="all">All tools</button><button class="filter-btn" data-filter="popular">Popular</button><button class="filter-btn" data-filter="recent">Recent</button><button class="filter-btn" data-filter="favorites">Favorites <span>♥</span></button></div>
           </div>
           <div class="category-chips" id="categoryChips"></div>
           <div class="tool-grid" id="toolGrid"></div>
@@ -55,12 +48,12 @@
         </section>
 
         <section class="section category-section" id="categories">
-          <div class="section-heading"><div><div class="eyebrow dark-eyebrow">FIND YOUR FLOW</div><h2>Browse by category</h2><p>More tools will be added over time.</p></div></div>
+          <div class="section-heading"><div><div class="eyebrow dark-eyebrow">FIND YOUR FLOW</div><h2>Browse by category</h2><p>Preview release: financial calculations are estimates; verify applicable rates and rules.</p></div></div>
           <div class="category-grid" id="categoryGrid"></div>
         </section>
       </main>
 
-      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>COMPAC <b>Tools</b></span></a><span>© <span id="year"></span> COMPAC Tools. Made for getting things done.</span><span class="footer-note">Your files. Your device. Your privacy.</span></footer>
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>COMPAC <b>Tools</b></span></a><span>© <span id="year"></span> COMPAC Tools. Made for getting things done.</span><span class="footer-note">Your files. Your device. Your privacy. · PDF-first preview</span></footer>
     </div>
 
     <div class="modal-backdrop hidden" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
