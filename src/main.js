@@ -1,5 +1,5 @@
 import {mountVisual,closeVisual} from "./visual.js";
-import {pdfTools,pdfMarkup,runPdf} from "./pdf.js";
+import {pdfTools,pdfMarkup,runPdf,outputName} from "./pdf.js";
 import {extra} from "./extra.js";
 const tools = [
   {id:"word-counter",name:"Word Counter",desc:"Count words, characters, sentences and paragraphs.",category:"Text",icon:"Aa",tone:"blue-bg",popular:true},
@@ -133,13 +133,13 @@ $("#toolWorkspace").addEventListener("change",e=>{
 });
 function compressImage(img,file){
  const quality=Number($("#quality").value)/100,canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext("2d").drawImage(img,0,0);
- canvas.toBlob(blob=>{if(!blob){toast("Could not compress this image");return}window._compressedBlob=blob;$("#imageResult").innerHTML=`<div class="result-box">Original: ${(file.size/1024).toFixed(1)} KB\nCompressed: ${(blob.size/1024).toFixed(1)} KB\nSaved: ${Math.max(0,(1-blob.size/file.size)*100).toFixed(1)}%</div>${buttons('<button class="primary-btn" id="downloadImage">Download compressed image</button>')}`},"image/jpeg",quality);
+ canvas.toBlob(blob=>{if(!blob){toast("Could not compress this image");return}window._compressedBlob=blob;window._compressedName=outputName(file,"Compress","jpg");$("#imageResult").innerHTML=`<div class="result-box">Original: ${(file.size/1024).toFixed(1)} KB\nCompressed: ${(blob.size/1024).toFixed(1)} KB\nSaved: ${Math.max(0,(1-blob.size/file.size)*100).toFixed(1)}%</div>${buttons('<button class="primary-btn" id="downloadImage">Download compressed image</button>')}`},"image/jpeg",quality);
 }
 $("#toolWorkspace").addEventListener("click",e=>{
- if(e.target.id==="downloadImage"&&window._compressedBlob)downloadBlob(window._compressedBlob,"compac-compressed.jpg");
+ if(e.target.id==="downloadImage"&&window._compressedBlob)downloadBlob(window._compressedBlob,window._compressedName);
  if(e.target.id==="resizeImage"&&window._resizeImage){
-  const img=window._resizeImage,w=Number($("#imgWidth").value),h=Number($("#imgHeight").value);if(!(w>0)||!(h>0)){toast("Enter valid dimensions");return}
-  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);canvas.toBlob(blob=>{if(blob)downloadBlob(blob,"compac-resized.png")},"image/png");
+  const filename=outputName(selectedImage,"Resize","png"),img=window._resizeImage,w=Number($("#imgWidth").value),h=Number($("#imgHeight").value);if(!(w>0)||!(h>0)){toast("Enter valid dimensions");return}
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);canvas.toBlob(blob=>{if(blob)downloadBlob(blob,filename)},"image/png");
  }
 });
 $("#toolWorkspace").addEventListener("input",e=>{
